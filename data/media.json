@@ -4,8 +4,8 @@
     "title": "Bespoke Royal Muhurtham",
     "category": "weddings",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs1/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs1/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-14.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-14.jpg",
     "caption": "A sacred celebration framed with quiet reverence and timeless elegance.",
     "featured": true
   },
@@ -15,7 +15,7 @@
     "category": "cinematic",
     "type": "video",
     "src": "https://assets.mixkit.co/videos/preview/mixkit-indian-bride-dressed-for-her-wedding-48358-large.mp4",
-    "thumb": "https://picsum.photos/seed/ghs2/600/400",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-05.jpg",
     "caption": "Authentic motion highlights capturing the quiet poetry of love.",
     "duration": "02:15",
     "featured": true
@@ -25,8 +25,8 @@
     "title": "Sunlit Turmeric & Haldi Joy",
     "category": "haldi",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs3/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs3/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-09.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-09.jpg",
     "caption": "Joyous yellow-hued celebrations, laughter, and auspicious rituals.",
     "featured": true
   },
@@ -35,8 +35,8 @@
     "title": "Pre-Wedding Tales at Twilight",
     "category": "pre-wedding",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs4/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs4/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-18.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-18.jpg",
     "caption": "An intimate couple narrative set against scenic golden-hour vistas.",
     "featured": true
   },
@@ -46,7 +46,7 @@
     "category": "drone",
     "type": "video",
     "src": "https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-resort-with-a-pool-42861-large.mp4",
-    "thumb": "https://picsum.photos/seed/ghs5/600/400",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-28.jpg",
     "caption": "Cinematic bird's-eye perspective capturing grand destination palace courtyards.",
     "duration": "01:45",
     "featured": true
@@ -56,8 +56,8 @@
     "title": "Raw Candid Expressions",
     "category": "candid",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs6/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs6/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-13.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-13.jpg",
     "caption": "Unscripted tears, joyful laughter, and honest emotional connection.",
     "featured": false
   },
@@ -66,8 +66,8 @@
     "title": "The Temple Bride in Gold",
     "category": "portraits",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs7/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs7/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-05.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-05.jpg",
     "caption": "Signature bridal portraiture celebrating temple jewelry, maang tikka, and serene poise.",
     "featured": true
   },
@@ -76,8 +76,8 @@
     "title": "Outdoor Vistas & Natural Light",
     "category": "outdoor",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs8/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs8/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-17.jpg",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-17.jpg",
     "caption": "Natural warmth and dramatic couple silhouettes amidst scenic landscapes.",
     "featured": false
   },
@@ -86,8 +86,8 @@
     "title": "Grand Milestones & Banquets",
     "category": "celebrations",
     "type": "photo",
-    "src": "https://picsum.photos/seed/ghs9/1200/800",
-    "thumb": "https://picsum.photos/seed/ghs9/600/400",
+    "src": "/assets/images/portfolio/ghs-portfolio-23.webp",
+    "thumb": "/assets/images/portfolio/ghs-portfolio-23.webp",
     "caption": "Monuments of joy, family legacy, and milestone anniversaries.",
     "featured": false
   }
