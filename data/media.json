@@ -1,0 +1,94 @@
+[
+  {
+    "id": "med_01",
+    "title": "Bespoke Royal Muhurtham",
+    "category": "weddings",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs1/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs1/600/400",
+    "caption": "A sacred celebration framed with quiet reverence and timeless elegance.",
+    "featured": true
+  },
+  {
+    "id": "med_02",
+    "title": "The Golden Cinema Reel",
+    "category": "cinematic",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/preview/mixkit-indian-bride-dressed-for-her-wedding-48358-large.mp4",
+    "thumb": "https://picsum.photos/seed/ghs2/600/400",
+    "caption": "Authentic motion highlights capturing the quiet poetry of love.",
+    "duration": "02:15",
+    "featured": true
+  },
+  {
+    "id": "med_03",
+    "title": "Sunlit Turmeric & Haldi Joy",
+    "category": "haldi",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs3/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs3/600/400",
+    "caption": "Joyous yellow-hued celebrations, laughter, and auspicious rituals.",
+    "featured": true
+  },
+  {
+    "id": "med_04",
+    "title": "Pre-Wedding Tales at Twilight",
+    "category": "pre-wedding",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs4/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs4/600/400",
+    "caption": "An intimate couple narrative set against scenic golden-hour vistas.",
+    "featured": true
+  },
+  {
+    "id": "med_05",
+    "title": "Grand Palace Aerial Vision",
+    "category": "drone",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-resort-with-a-pool-42861-large.mp4",
+    "thumb": "https://picsum.photos/seed/ghs5/600/400",
+    "caption": "Cinematic bird's-eye perspective capturing grand destination palace courtyards.",
+    "duration": "01:45",
+    "featured": true
+  },
+  {
+    "id": "med_06",
+    "title": "Raw Candid Expressions",
+    "category": "candid",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs6/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs6/600/400",
+    "caption": "Unscripted tears, joyful laughter, and honest emotional connection.",
+    "featured": false
+  },
+  {
+    "id": "med_07",
+    "title": "The Temple Bride in Gold",
+    "category": "portraits",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs7/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs7/600/400",
+    "caption": "Signature bridal portraiture celebrating temple jewelry, maang tikka, and serene poise.",
+    "featured": true
+  },
+  {
+    "id": "med_08",
+    "title": "Outdoor Vistas & Natural Light",
+    "category": "outdoor",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs8/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs8/600/400",
+    "caption": "Natural warmth and dramatic couple silhouettes amidst scenic landscapes.",
+    "featured": false
+  },
+  {
+    "id": "med_12",
+    "title": "Grand Milestones & Banquets",
+    "category": "celebrations",
+    "type": "photo",
+    "src": "https://picsum.photos/seed/ghs9/1200/800",
+    "thumb": "https://picsum.photos/seed/ghs9/600/400",
+    "caption": "Monuments of joy, family legacy, and milestone anniversaries.",
+    "featured": false
+  }
+]

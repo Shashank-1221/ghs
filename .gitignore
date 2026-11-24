@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+/secrets/
+*.pem
+*.key
+/data/inquiries.json
+/public/assets/uploads/
+/public/assets/images/
+/scripts/scraper-tools/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.log

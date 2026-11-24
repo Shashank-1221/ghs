@@ -1,0 +1,27 @@
+{
+  "name": "ghs-photography",
+  "version": "1.0.0",
+  "description": "Production-ready luxury photography & videography studio website for GHS Photography",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "photography",
+    "videography",
+    "portfolio",
+    "studio",
+    "cinematography"
+  ],
+  "author": "GHS Photography",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
