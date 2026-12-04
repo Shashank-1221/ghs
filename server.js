@@ -511,12 +511,41 @@ app.post(
       };
       pendingPasswordReset = resetRequest;
 
-      await transport.sendMail({
-        from: process.env.SMTP_USER || ADMIN_EMAIL,
-        to: ADMIN_EMAIL,
-        subject: "GHS Photography admin password reset",
-        text: `A password reset was requested for your admin account. Use this one-time link within 15 minutes:\n\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
+      const brevoApiKey = (process.env.BREVO_API_KEY || "").trim();
+      const brevoSenderEmail = (
+        process.env.BREVO_SENDER_EMAIL ||
+        process.env.SMTP_USER ||
+        ADMIN_EMAIL
+      ).trim();
+
+      if (!brevoApiKey) {
+        throw new Error("BREVO_API_KEY is not configured");
+      }
+
+      const brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          accept: "application/json",
+          "api-key": brevoApiKey,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          sender: {
+            name: "GHS Photography",
+            email: brevoSenderEmail,
+          },
+          to: [{ email: ADMIN_EMAIL }],
+          subject: "GHS Photography admin password reset",
+          textContent: `A password reset was requested for your admin account. Use this one-time link within 15 minutes:\n${resetUrl}`,
+        }),
       });
+
+      if (!brevoResponse.ok) {
+        const errorDetails = await brevoResponse.text();
+        throw new Error(
+          `Brevo API failed (${brevoResponse.status}): ${errorDetails}`,
+        );
+      }
 
       return res.json({
         success: true,
