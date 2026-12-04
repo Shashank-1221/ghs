@@ -61,20 +61,32 @@
           Master Studio Login
         </h2>
         <p style="font-size: 0.85rem; color: #7a6b63; margin-bottom: 2rem">
-          Enter your private studio security key to access booking inquiries and
-          manage your portfolio.
+          Sign in with your studio email and password to access booking
+          inquiries and manage your portfolio.
         </p>
 
         <form id="loginForm">
           <div style="margin-bottom: 1.5rem; text-align: left">
-            <label class="form-label" for="adminPassword"
-              >Master Password</label
-            >
+            <label class="form-label" for="adminEmail">Studio Email</label>
+            <input
+              type="email"
+              id="adminEmail"
+              name="email"
+              class="form-input"
+              placeholder="Enter studio email"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div style="margin-bottom: 1.5rem; text-align: left">
+            <label class="form-label" for="adminPassword">Password</label>
             <input
               type="password"
               id="adminPassword"
+              name="password"
               class="form-input"
               placeholder="Enter admin password"
+              autocomplete="current-password"
               required
             />
           </div>
@@ -88,6 +100,113 @@
           <div
             id="loginError"
             class="form-feedback error"
+            style="margin-top: 1rem; display: none"
+          ></div>
+          <button
+            type="button"
+            id="forgotPasswordBtn"
+            style="
+              display: block;
+              margin: 1rem auto 0;
+              border: 0;
+              background: none;
+              color: #6a2a2a;
+              font: inherit;
+              font-size: 0.82rem;
+              text-decoration: underline;
+              cursor: pointer;
+            "
+          >
+            Forgot password?
+          </button>
+        </form>
+
+        <form id="forgotPasswordForm" style="display: none">
+          <p style="font-size: 0.85rem; color: #7a6b63; margin-bottom: 1.5rem">
+            Enter your admin email and we'll send a one-time password reset link.
+          </p>
+          <div style="margin-bottom: 1.5rem; text-align: left">
+            <label class="form-label" for="forgotPasswordEmail">Studio Email</label>
+            <input
+              type="email"
+              id="forgotPasswordEmail"
+              class="form-input"
+              placeholder="Enter your studio email"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn-pluto-solid"
+            style="width: 100%; justify-content: center"
+          >
+            Send Reset Link
+          </button>
+          <div
+            id="forgotPasswordFeedback"
+            class="form-feedback"
+            aria-live="polite"
+            style="margin-top: 1rem; display: none"
+          ></div>
+          <button
+            type="button"
+            id="backToLoginBtn"
+            style="
+              display: block;
+              margin: 1rem auto 0;
+              border: 0;
+              background: none;
+              color: #6a2a2a;
+              font: inherit;
+              font-size: 0.82rem;
+              text-decoration: underline;
+              cursor: pointer;
+            "
+          >
+            Back to login
+          </button>
+        </form>
+
+        <form id="resetPasswordForm" style="display: none">
+          <p style="font-size: 0.85rem; color: #7a6b63; margin-bottom: 1.5rem">
+            Choose a new password with at least 12 characters.
+          </p>
+          <div style="margin-bottom: 1.5rem; text-align: left">
+            <label class="form-label" for="resetNewPassword">New Password</label>
+            <input
+              type="password"
+              id="resetNewPassword"
+              class="form-input"
+              autocomplete="new-password"
+              minlength="12"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div style="margin-bottom: 1.5rem; text-align: left">
+            <label class="form-label" for="resetConfirmPassword">Confirm New Password</label>
+            <input
+              type="password"
+              id="resetConfirmPassword"
+              class="form-input"
+              autocomplete="new-password"
+              minlength="12"
+              maxlength="128"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn-pluto-solid"
+            style="width: 100%; justify-content: center"
+          >
+            Change Password
+          </button>
+          <div
+            id="resetPasswordFeedback"
+            class="form-feedback"
+            aria-live="polite"
             style="margin-top: 1rem; display: none"
           ></div>
         </form>

@@ -44,14 +44,19 @@ async function runTests() {
   expectStatus(await testEndpoint('/api/media'), 200, 'GET /api/media');
 
   const login = await testEndpoint('/api/auth/login', 'POST', {
+    email: process.env.ADMIN_EMAIL || 'ghsstudio1@gmail.com',
     password: process.env.ADMIN_PASSWORD
   });
-  expectStatus(login, 200, 'POST /api/auth/login (configured password)');
+  expectStatus(login, 200, 'POST /api/auth/login (configured credentials)');
   const { token } = JSON.parse(login.data);
 
   expectStatus(await testEndpoint('/api/auth/login', 'POST', {
+    email: process.env.ADMIN_EMAIL || 'ghsstudio1@gmail.com',
     password: 'wrong_password'
   }), 401, 'POST /api/auth/login (wrong password)');
+  expectStatus(await testEndpoint('/api/auth/login', 'POST', {
+    password: process.env.ADMIN_PASSWORD
+  }), 400, 'POST /api/auth/login (missing email)');
   expectStatus(await testEndpoint('/api/inquiries'), 401, 'GET /api/inquiries (no token)');
   expectStatus(await testEndpoint('/api/inquiries', 'GET', null, token), 200, 'GET /api/inquiries (admin token)');
 

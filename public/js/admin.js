@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const dashboardSection = document.getElementById('dashboardSection');
   const loginForm = document.getElementById('loginForm');
   const loginError = document.getElementById('loginError');
+  const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+  const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+  const forgotPasswordFeedback = document.getElementById('forgotPasswordFeedback');
+  const resetPasswordForm = document.getElementById('resetPasswordForm');
+  const resetPasswordFeedback = document.getElementById('resetPasswordFeedback');
   const logoutBtn = document.getElementById('logoutBtn');
 
   // Dashboard Tabs
@@ -36,8 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let studioData = {};
 
   // Check login state
+  const resetToken = new URLSearchParams(window.location.hash.slice(1)).get('reset');
   const token = localStorage.getItem('ghs_admin_token');
-  if (token) {
+  if (resetToken) {
+    localStorage.removeItem('ghs_admin_token');
+    showResetPassword();
+  } else if (token) {
     showDashboard();
   } else {
     showLogin();
@@ -47,13 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.style.display = 'none';
+    loginError.className = 'form-feedback error';
+    const email = document.getElementById('adminEmail').value.trim();
     const password = document.getElementById('adminPassword').value;
 
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ email, password })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Invalid credentials');
@@ -66,6 +77,79 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  forgotPasswordBtn.addEventListener('click', () => {
+    document.getElementById('forgotPasswordEmail').value =
+      document.getElementById('adminEmail').value.trim();
+    loginForm.style.display = 'none';
+    forgotPasswordFeedback.style.display = 'none';
+    forgotPasswordForm.style.display = 'block';
+  });
+
+  document.getElementById('backToLoginBtn').addEventListener('click', showLogin);
+
+  forgotPasswordForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    forgotPasswordFeedback.style.display = 'none';
+
+    try {
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('forgotPasswordEmail').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unable to request a password reset');
+
+      forgotPasswordFeedback.textContent = data.message;
+      forgotPasswordFeedback.className = 'form-feedback success';
+      forgotPasswordFeedback.style.display = 'block';
+    } catch (err) {
+      forgotPasswordFeedback.textContent = err.message;
+      forgotPasswordFeedback.className = 'form-feedback error';
+      forgotPasswordFeedback.style.display = 'block';
+    }
+  });
+
+  resetPasswordForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    resetPasswordFeedback.style.display = 'none';
+
+    const newPassword = document.getElementById('resetNewPassword').value;
+    const confirmPassword = document.getElementById('resetConfirmPassword').value;
+    if (newPassword !== confirmPassword) {
+      resetPasswordFeedback.textContent = 'The passwords do not match.';
+      resetPasswordFeedback.className = 'form-feedback error';
+      resetPasswordFeedback.style.display = 'block';
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: new URLSearchParams(window.location.hash.slice(1)).get('reset'),
+          newPassword
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unable to change password');
+
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      resetPasswordForm.style.display = 'none';
+      showLogin();
+      loginError.textContent = data.message;
+      loginError.className = 'form-feedback success';
+      loginError.style.display = 'block';
+    } catch (err) {
+      resetPasswordFeedback.textContent = err.message;
+      resetPasswordFeedback.className = 'form-feedback error';
+      resetPasswordFeedback.style.display = 'block';
+    }
+  });
+
   logoutBtn.addEventListener('click', () => {
     localStorage.removeItem('ghs_admin_token');
     showLogin();
@@ -74,6 +158,18 @@ document.addEventListener('DOMContentLoaded', () => {
   function showLogin() {
     authSection.style.display = 'flex';
     dashboardSection.style.display = 'none';
+    logoutBtn.style.display = 'none';
+    loginForm.style.display = 'block';
+    forgotPasswordForm.style.display = 'none';
+    resetPasswordForm.style.display = 'none';
+  }
+
+  function showResetPassword() {
+    authSection.style.display = 'flex';
+    dashboardSection.style.display = 'none';
+    loginForm.style.display = 'none';
+    forgotPasswordForm.style.display = 'none';
+    resetPasswordForm.style.display = 'block';
     logoutBtn.style.display = 'none';
   }
 

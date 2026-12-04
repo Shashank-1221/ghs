@@ -5,6 +5,8 @@ node_modules/
 *.pem
 *.key
 /data/inquiries.json
+/data/admin-credentials.json
+/data/admin-credentials.json.*.tmp
 /public/assets/uploads/
 /scripts/scraper-tools/
 npm-debug.log*

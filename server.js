@@ -4,6 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 const multer = require("multer");
+const nodemailer = require("nodemailer");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -26,17 +27,28 @@ app.use((req, res, next) => {
   if (req.path === "/admin" || req.path === "/admin.html") {
     res.set("X-Robots-Tag", "noindex, nofollow");
   }
+  if (
+    ["/admin", "/admin.html", "/js/admin.js", "/css/admin.css"].includes(req.path)
+  ) {
+    res.set("Cache-Control", "no-store, max-age=0");
+  }
   next();
 });
 app.use("/data", (req, res) => res.sendStatus(404));
 app.use("/assets/uploads", express.static(UPLOAD_DIR));
 app.use(express.static(PUBLIC_DIR));
 
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ghsstudio1@gmail.com").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-const SESSION_SECRET = crypto.randomBytes(32);
+let SESSION_SECRET = crypto.randomBytes(32);
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 5;
+const PASSWORD_RESET_WINDOW_MS = 15 * 60 * 1000;
+const PASSWORD_RESET_MAX_ATTEMPTS = 3;
+const PASSWORD_RESET_TTL_MS = 15 * 60 * 1000;
 const loginAttempts = new Map();
+const passwordResetAttempts = new Map();
+let pendingPasswordReset = null;
 
 if (!ADMIN_PASSWORD) {
   console.warn("ADMIN_PASSWORD is not set; admin login is disabled.");
@@ -150,6 +162,114 @@ function writeJson(fileName, data) {
     console.error(`Error writing ${fileName}:`, err);
     return false;
   }
+}
+
+function createAdminPasswordCredential(password) {
+  const salt = crypto.randomBytes(16);
+  return {
+    version: 1,
+    salt: salt.toString("hex"),
+    hash: crypto.scryptSync(password, salt, 64).toString("hex"),
+  };
+}
+
+function loadAdminPasswordCredential() {
+  const filePath = path.join(DATA_DIR, "admin-credentials.json");
+  if (!fs.existsSync(filePath)) {
+    return createAdminPasswordCredential(ADMIN_PASSWORD);
+  }
+
+  const stored = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  if (
+    stored.version !== 1 ||
+    !/^[a-f0-9]{32}$/i.test(stored.salt) ||
+    !/^[a-f0-9]{128}$/i.test(stored.hash)
+  ) {
+    throw new Error("Stored admin password credentials are invalid.");
+  }
+  return stored;
+}
+
+let adminPasswordCredential = loadAdminPasswordCredential();
+
+function saveAdminPasswordCredential(credential) {
+  const filePath = path.join(DATA_DIR, "admin-credentials.json");
+  const temporaryPath = `${filePath}.${process.pid}.tmp`;
+  fs.writeFileSync(temporaryPath, JSON.stringify(credential), {
+    encoding: "utf8",
+    mode: 0o600,
+  });
+  fs.renameSync(temporaryPath, filePath);
+}
+
+function passwordMatches(password) {
+  const salt = Buffer.from(adminPasswordCredential.salt, "hex");
+  const expectedHash = Buffer.from(adminPasswordCredential.hash, "hex");
+  const submittedHash = crypto.scryptSync(password, salt, expectedHash.length);
+  return crypto.timingSafeEqual(submittedHash, expectedHash);
+}
+
+function emailMatchesAdmin(email) {
+  const submittedHash = crypto
+    .createHash("sha256")
+    .update(email.trim().toLowerCase())
+    .digest();
+  const configuredHash = crypto.createHash("sha256").update(ADMIN_EMAIL).digest();
+  return crypto.timingSafeEqual(submittedHash, configuredHash);
+}
+
+function passwordResetRateLimit(req, res, next) {
+  const now = Date.now();
+  const clientIp = req.ip;
+  const attempt = passwordResetAttempts.get(clientIp);
+
+  if (attempt && now - attempt.windowStartedAt >= PASSWORD_RESET_WINDOW_MS) {
+    passwordResetAttempts.delete(clientIp);
+  } else if (attempt && attempt.count >= PASSWORD_RESET_MAX_ATTEMPTS) {
+    const retryAfter = Math.ceil(
+      (PASSWORD_RESET_WINDOW_MS - (now - attempt.windowStartedAt)) / 1000,
+    );
+    res.set("Retry-After", String(retryAfter));
+    return res.status(429).json({ error: "Too many password reset requests. Try again later." });
+  }
+
+  if (!attempt || now - attempt.windowStartedAt >= PASSWORD_RESET_WINDOW_MS) {
+    passwordResetAttempts.set(clientIp, { count: 1, windowStartedAt: now });
+  } else {
+    attempt.count += 1;
+  }
+  next();
+}
+
+function getAdminBaseUrl() {
+  const configuredBaseUrl =
+    process.env.APP_BASE_URL ||
+    (process.env.NODE_ENV === "production" ? "" : `http://localhost:${PORT}`);
+  if (!configuredBaseUrl) {
+    throw new Error("APP_BASE_URL must be configured for password reset emails.");
+  }
+
+  const baseUrl = new URL(configuredBaseUrl);
+  if (
+    baseUrl.protocol !== "https:" &&
+    !(baseUrl.protocol === "http:" && baseUrl.hostname === "localhost")
+  ) {
+    throw new Error("APP_BASE_URL must use HTTPS, except for localhost development.");
+  }
+  return new URL("/admin", baseUrl).toString();
+}
+
+function createPasswordResetTransport() {
+  if (!process.env.SMTP_PASS) {
+    throw new Error("SMTP_PASS is not configured.");
+  }
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.SMTP_USER || ADMIN_EMAIL,
+      pass: process.env.SMTP_PASS,
+    },
+  });
 }
 
 // --- API ROUTES ---
@@ -317,8 +437,113 @@ app.delete("/api/inquiries/:id", requireAdmin, (req, res) => {
 });
 
 // 5. Admin Authentication
+app.post("/api/auth/forgot-password", passwordResetRateLimit, async (req, res) => {
+  const { email } = req.body || {};
+  if (typeof email !== "string" || email.trim().length === 0) {
+    return res.status(400).json({ error: "Email required" });
+  }
+
+  let adminBaseUrl;
+  let transport;
+  try {
+    adminBaseUrl = getAdminBaseUrl();
+    transport = createPasswordResetTransport();
+  } catch (error) {
+    console.error("Password reset email is not configured:", error);
+    return res.status(503).json({
+      error: "Password reset email is not configured on the server.",
+    });
+  }
+
+  if (!emailMatchesAdmin(email)) {
+    return res.json({
+      success: true,
+      message: "If that email matches the admin account, a reset link will be sent.",
+    });
+  }
+
+  let resetRequest = null;
+  try {
+    const resetToken = crypto.randomBytes(32).toString("base64url");
+    const resetTokenHash = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+    const resetUrl = `${adminBaseUrl}#reset=${resetToken}`;
+
+    resetRequest = {
+      tokenHash: resetTokenHash,
+      expiresAt: Date.now() + PASSWORD_RESET_TTL_MS,
+    };
+    pendingPasswordReset = resetRequest;
+
+    await transport.sendMail({
+      from: process.env.SMTP_USER || ADMIN_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: "GHS Photography admin password reset",
+      text: `A password reset was requested for your admin account. Use this one-time link within 15 minutes:\n\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
+    });
+
+    return res.json({
+      success: true,
+      message: "If that email matches the admin account, a reset link will be sent.",
+    });
+  } catch (error) {
+    if (resetRequest && pendingPasswordReset === resetRequest) {
+      pendingPasswordReset = null;
+    }
+    console.error("Unable to send admin password reset email:", error);
+    return res.status(503).json({
+      error: "Unable to send the reset email. Please try again later.",
+    });
+  }
+});
+
+app.post("/api/auth/reset-password", passwordResetRateLimit, (req, res) => {
+  const { token, newPassword } = req.body || {};
+  if (typeof token !== "string" || token.length === 0) {
+    return res.status(400).json({ error: "Password reset token required" });
+  }
+  if (typeof newPassword !== "string" || newPassword.length < 12 || newPassword.length > 128) {
+    return res.status(400).json({ error: "Password must be between 12 and 128 characters" });
+  }
+
+  const submittedTokenHash = crypto
+    .createHash("sha256")
+    .update(token)
+    .digest();
+  const expectedTokenHash = pendingPasswordReset
+    ? Buffer.from(pendingPasswordReset.tokenHash, "hex")
+    : Buffer.alloc(0);
+  if (
+    !pendingPasswordReset ||
+    pendingPasswordReset.expiresAt <= Date.now() ||
+    submittedTokenHash.length !== expectedTokenHash.length ||
+    !crypto.timingSafeEqual(submittedTokenHash, expectedTokenHash)
+  ) {
+    return res.status(400).json({ error: "Invalid or expired password reset link" });
+  }
+
+  const newCredential = createAdminPasswordCredential(newPassword);
+  try {
+    saveAdminPasswordCredential(newCredential);
+  } catch (error) {
+    console.error("Unable to save the new admin password:", error);
+    return res.status(500).json({ error: "Unable to save the new password. Please try again." });
+  }
+
+  adminPasswordCredential = newCredential;
+  pendingPasswordReset = null;
+  SESSION_SECRET = crypto.randomBytes(32);
+  loginAttempts.clear();
+  res.json({ success: true, message: "Password changed successfully. You can now sign in." });
+});
+
 app.post("/api/auth/login", loginRateLimit, (req, res) => {
-  const { password } = req.body || {};
+  const { email, password } = req.body || {};
+  if (typeof email !== "string" || email.trim().length === 0) {
+    return res.status(400).json({ error: "Email required" });
+  }
   if (typeof password !== "string" || password.length === 0) {
     return res.status(400).json({ error: "Password required" });
   }
@@ -327,9 +552,7 @@ app.post("/api/auth/login", loginRateLimit, (req, res) => {
     return res.status(503).json({ error: "Admin login is not configured" });
   }
 
-  const submittedHash = crypto.createHash("sha256").update(password).digest();
-  const configuredHash = crypto.createHash("sha256").update(ADMIN_PASSWORD).digest();
-  if (crypto.timingSafeEqual(submittedHash, configuredHash)) {
+  if (emailMatchesAdmin(email) && passwordMatches(password)) {
     loginAttempts.delete(req.ip);
     return res.json({ success: true, token: createAdminToken() });
   }

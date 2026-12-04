@@ -35,7 +35,7 @@ Built with modern semantic **HTML5, CSS3, Vanilla JavaScript, and a lightweight 
    - Instant confirmation with a one-click **"Fast-Track on WhatsApp"** button.
 
 5. **Secure Studio Admin Dashboard (`/admin`):**
-   - Password-protected using the `ADMIN_PASSWORD` environment variable.
+   - Requires the configured `ADMIN_EMAIL` and `ADMIN_PASSWORD` credentials.
    - Admin actions require a signed, expiring authorization token; login attempts are rate-limited.
    - Admin pages are marked `noindex` and disallowed in `robots.txt`.
    - **Inquiries Manager:** Live tracking of all client booking submissions with status tags (*New*, *Contacted*, *Booked*) and direct one-click WhatsApp/Phone client calling.
@@ -47,22 +47,34 @@ Built with modern semantic **HTML5, CSS3, Vanilla JavaScript, and a lightweight 
 ## 🚀 Quick Start Guide (Run Locally)
 
 ### 1. Requirements
-- Node.js (v18 or higher installed)
+- Node.js (v20 or higher installed)
 
 ### 2. Run the Development Server
 Open your terminal in the project directory:
 ```bash
 cd path\to\ghs-photography
 $env:ADMIN_PASSWORD = "choose-a-strong-local-password"
+$env:ADMIN_EMAIL = "ghsstudio1@gmail.com"
+$env:SMTP_USER = "ghsstudio1@gmail.com"
+$env:SMTP_PASS = "your-16-character-gmail-app-password"
+$env:APP_BASE_URL = "http://localhost:3000"
 npm start
 ```
 
-On macOS/Linux, use `export ADMIN_PASSWORD="choose-a-strong-local-password"` instead.
+On macOS/Linux, export the same variables before starting the server.
+
+To enable password reset emails, turn on 2-Step Verification for the Gmail
+sender account and create a Google App Password. Set it as `SMTP_PASS`; do not
+use your normal Gmail password or commit the App Password. Enter the 16-character
+App Password without spaces. `SMTP_USER` is the
+sender account and defaults to `ADMIN_EMAIL`. Reset links are sent to `ADMIN_EMAIL`.
+In production, set `APP_BASE_URL` to the HTTPS origin of the deployed site.
 
 ### 3. Open in Browser
 - **Live Website:** [http://localhost:3000](http://localhost:3000)
 - **Admin Control Center:** [http://localhost:3000/admin](http://localhost:3000/admin)
-  - **Admin password:** the value set in `ADMIN_PASSWORD`
+  - **Admin email:** the value set in `ADMIN_EMAIL` (defaults to `ghsstudio1@gmail.com`)
+  - **Admin password:** the value set in `ADMIN_PASSWORD` until changed through the reset link
 
 ---
 
@@ -109,12 +121,12 @@ You have two simple ways to link your 3 Google Drive videos:
 1. Sign in to Render and choose **New → Web Service**.
 2. Connect GitHub and select the `ghs` repository.
 3. Use the Node runtime, build command `npm install`, and start command `npm start`. Choose the Free instance for a no-cost demo.
-4. In the service's **Environment** settings, add `ADMIN_PASSWORD` with a strong, unique password. Never put it in GitHub or source code.
+4. In the service's **Environment** settings, add `ADMIN_PASSWORD` with a strong, unique password, `ADMIN_EMAIL=ghsstudio1@gmail.com`, `SMTP_USER=ghsstudio1@gmail.com`, `SMTP_PASS` with the Gmail App Password, and `APP_BASE_URL` with the deployed HTTPS origin. Never put secrets in GitHub or source code.
 5. Deploy, then use the Render URL to open the website and `/admin` to verify the dashboard.
 
 ### 3. Keep inquiries and uploaded photos
 
-The Free Render filesystem is temporary, so inquiries and uploads can disappear after a restart or deploy. For persistence, use a Render plan that supports a persistent disk, mount it at `/var/data`, and set `STORAGE_DIR` to `/var/data`. This keeps both the JSON data and uploaded media on that disk. Back up the disk. If staying on the Free plan, use a managed database and external object storage instead; do not rely on local files for customer data.
+The Free Render filesystem is temporary, so inquiries and uploads can disappear after a restart or deploy. For persistence, use a Render plan that supports a persistent disk, mount it at `/var/data`, and set `STORAGE_DIR` to `/var/data`. This keeps JSON data, the hashed reset password credential, and uploaded media on that disk. Without persistent storage, a password changed through reset can be lost when the service restarts or redeploys. Back up the disk. If staying on the Free plan, use a managed database and external object storage instead; do not rely on local files for customer data.
 
 ### 4. Submit the public site to Google
 
