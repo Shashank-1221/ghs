@@ -136,8 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "title": "Grand Milestones & Banquets",
       "category": "celebrations",
       "type": "photo",
-      "src": "assets/images/portfolio/ghs-portfolio-23.webp",
-      "thumb": "assets/images/portfolio/ghs-portfolio-23.webp",
+      "src": "assets/images/portfolio/life-celebrations.jpeg",
+      "thumb": "assets/images/portfolio/life-celebrations.jpeg",
       "caption": "Monuments of joy, family legacy, and milestone anniversaries.",
       "featured": false
     }
