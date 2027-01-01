@@ -1,0 +1,94 @@
+[
+  {
+    "id": "med_01",
+    "title": "Bespoke Royal Muhurtham",
+    "category": "weddings",
+    "type": "photo",
+    "src": "/assets/images/plutography/praveen-shwetha_pluto_6a42bbca4d0f28.86877856.JPG",
+    "thumb": "/assets/images/plutography/praveen-shwetha_pluto_6a42bbca4d0f28.86877856.JPG",
+    "caption": "A sacred celebration framed with quiet reverence and timeless elegance.",
+    "featured": true
+  },
+  {
+    "id": "med_02",
+    "title": "The Golden Cinema Reel",
+    "category": "cinematic",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/preview/mixkit-indian-bride-dressed-for-her-wedding-48358-large.mp4",
+    "thumb": "/assets/images/plutography/home-pic-2.jpg",
+    "caption": "Authentic motion highlights capturing the quiet poetry of love.",
+    "duration": "02:15",
+    "featured": true
+  },
+  {
+    "id": "med_03",
+    "title": "Sunlit Turmeric & Haldi Joy",
+    "category": "haldi",
+    "type": "photo",
+    "src": "/assets/images/plutography/nishika-mukesh-2_pluto_6aba92c5d2bce3.64386117.jpg",
+    "thumb": "/assets/images/plutography/nishika-mukesh-2_pluto_6aba92c5d2bce3.64386117.jpg",
+    "caption": "Joyous yellow-hued celebrations, laughter, and auspicious rituals.",
+    "featured": true
+  },
+  {
+    "id": "med_04",
+    "title": "Pre-Wedding Tales at Twilight",
+    "category": "pre-wedding",
+    "type": "photo",
+    "src": "/assets/images/plutography/prewedding-rakshit-kavya_01.jpg",
+    "thumb": "/assets/images/plutography/prewedding-rakshit-kavya_01.jpg",
+    "caption": "An intimate couple narrative set against scenic golden-hour vistas.",
+    "featured": true
+  },
+  {
+    "id": "med_05",
+    "title": "Grand Palace Aerial Vision",
+    "category": "drone",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-resort-with-a-pool-42861-large.mp4",
+    "thumb": "/assets/images/plutography/vicky-ramya_pluto_6a318f5b582178.45270154.jpeg",
+    "caption": "Cinematic bird's-eye perspective capturing grand destination palace courtyards.",
+    "duration": "01:45",
+    "featured": true
+  },
+  {
+    "id": "med_06",
+    "title": "Raw Candid Expressions",
+    "category": "candid",
+    "type": "photo",
+    "src": "/assets/images/plutography/pooja-dhanush-1_pluto_6a31917302b912.53222041.jpeg",
+    "thumb": "/assets/images/plutography/pooja-dhanush-1_pluto_6a31917302b912.53222041.jpeg",
+    "caption": "Unscripted tears, joyful laughter, and honest emotional connection.",
+    "featured": false
+  },
+  {
+    "id": "med_07",
+    "title": "The Temple Bride in Gold",
+    "category": "portraits",
+    "type": "photo",
+    "src": "/assets/images/plutography/home-pic-2.jpg",
+    "thumb": "/assets/images/plutography/home-pic-2.jpg",
+    "caption": "Signature bridal portraiture celebrating temple jewelry, maang tikka, and serene poise.",
+    "featured": true
+  },
+  {
+    "id": "med_08",
+    "title": "Outdoor Vistas & Natural Light",
+    "category": "outdoor",
+    "type": "photo",
+    "src": "/assets/images/plutography/prewedding-praveen-swetha_01 cover pic.jpg",
+    "thumb": "/assets/images/plutography/prewedding-praveen-swetha_01 cover pic.jpg",
+    "caption": "Natural warmth and dramatic couple silhouettes amidst scenic landscapes.",
+    "featured": false
+  },
+  {
+    "id": "med_12",
+    "title": "Grand Milestones & Banquets",
+    "category": "celebrations",
+    "type": "photo",
+    "src": "/assets/images/plutography/shalini-nagacharan_pluto_6aba8aa7c86127.89280849.webp",
+    "thumb": "/assets/images/plutography/shalini-nagacharan_pluto_6aba8aa7c86127.89280849.webp",
+    "caption": "Monuments of joy, family legacy, and milestone anniversaries.",
+    "featured": false
+  }
+]

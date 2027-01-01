@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Control Center | GHS PHOTOGRAPHY</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Admin Top Bar -->
+    <header class="admin-header">
+      <div style="display: flex; align-items: center; gap: 1rem">
+        <span class="admin-brand">GHS PHOTOGRAPHY</span>
+        <span
+          style="
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #6a2a2a;
+            border-left: 1px solid rgba(61, 46, 40, 0.2);
+            padding-left: 1rem;
+            font-weight: 600;
+          "
+        >
+          Studio Control Center
+        </span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem">
+        <a
+          href="index.html"
+          target="_blank"
+          class="btn-pluto-outline"
+          style="padding: 0.5rem 1.2rem; font-size: 0.72rem"
+        >
+          View Live Website &rarr;
+        </a>
+        <button
+          id="logoutBtn"
+          class="btn-pluto-outline"
+          style="padding: 0.5rem 1.2rem; font-size: 0.72rem; display: none"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Login Overlay (Shown when unauthenticated) -->
+    <div id="authSection" class="admin-login-overlay">
+      <div class="admin-login-card">
+        <div style="font-size: 2.2rem; margin-bottom: 0.8rem">🔒</div>
+        <h2
+          style="
+            font-family: var(--font-headings);
+            font-size: 2rem;
+            color: #3a2a28;
+            margin-bottom: 0.4rem;
+          "
+        >
+          Master Studio Login
+        </h2>
+        <p style="font-size: 0.85rem; color: #7a6b63; margin-bottom: 2rem">
+          Enter your private studio security key to access booking inquiries and
+          manage your portfolio.
+        </p>
+
+        <form id="loginForm">
+          <div style="margin-bottom: 1.5rem; text-align: left">
+            <label class="form-label" for="adminPassword"
+              >Master Password</label
+            >
+            <input
+              type="password"
+              id="adminPassword"
+              class="form-input"
+              placeholder="Enter admin password"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn-pluto-solid"
+            style="width: 100%; justify-content: center"
+          >
+            Authenticate Access
+          </button>
+          <div
+            id="loginError"
+            class="form-feedback error"
+            style="margin-top: 1rem; display: none"
+          ></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Section (Shown when authenticated) -->
+    <div id="dashboardSection" style="display: none">
+      <!-- Navigation Tabs -->
+      <nav class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="tabInquiries">
+          Booking Inquiries
+          <span id="inquiriesCount" style="color: #6a2a2a">(0)</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="tabMedia">
+          Portfolio Media Manager
+        </button>
+        <button class="admin-tab-btn" data-tab="tabSettings">
+          Studio Contact & Settings
+        </button>
+      </nav>
+
+      <main class="admin-container">
+        <!-- TAB 1: Booking Inquiries -->
+        <section id="tabInquiries" class="admin-tab-pane active">
+          <div class="admin-card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+              "
+            >
+              <div>
+                <h2 class="admin-card-title">Client Booking Inquiries</h2>
+                <p class="admin-card-sub" style="margin-bottom: 0">
+                  Inquiries submitted through your live website contact form
+                  with real-time status management.
+                </p>
+              </div>
+              <div>
+                <label
+                  for="inquiryFilter"
+                  style="
+                    font-size: 0.75rem;
+                    color: #6b5a52;
+                    margin-right: 0.5rem;
+                    text-transform: uppercase;
+                    font-weight: 600;
+                  "
+                  >Filter Status:</label
+                >
+                <select
+                  id="inquiryFilter"
+                  class="form-select"
+                  style="
+                    display: inline-block;
+                    width: auto;
+                    padding: 0.4rem 0.8rem;
+                    font-size: 0.82rem;
+                  "
+                >
+                  <option value="all">All Inquiries</option>
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Booked">Booked</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Client / Date</th>
+                    <th>Contact Info</th>
+                    <th>Service / Destination</th>
+                    <th>Event Date</th>
+                    <th>Status</th>
+                    <th>Notes & Message</th>
+                    <th>Quick Action</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Portfolio Media Manager -->
+        <section id="tabMedia" class="admin-tab-pane">
+          <!-- Add New Media Item Form -->
+          <div class="admin-card">
+            <h2 class="admin-card-title">
+              Add New Portfolio Media (Photos & Video Reels)
+            </h2>
+            <p class="admin-card-sub">
+              Upload high-res photos or MP4 video reels directly, or paste a
+              Google Drive / YouTube video source URL.
+            </p>
+
+            <form id="addMediaForm" class="form-grid">
+              <div>
+                <label class="form-label" for="mediaTitle">Media Title *</label>
+                <input
+                  type="text"
+                  id="mediaTitle"
+                  name="title"
+                  class="form-input"
+                  placeholder="e.g. Royal Palace Muhurtham Cinema"
+                  required
+                />
+              </div>
+
+              <div>
+                <label class="form-label" for="mediaCategory"
+                  >Portfolio Category *</label
+                >
+                <select
+                  id="mediaCategory"
+                  name="category"
+                  class="form-select"
+                  required
+                >
+                  <option value="cinematic">
+                    Cinematic Visuals (Motion & Cinema)
+                  </option>
+                  <option value="weddings">
+                    Sacred Weddings (Traditional & Muhurtham)
+                  </option>
+                  <option value="haldi">Haldi & Festivities</option>
+                  <option value="pre-wedding">Pre-Wedding Tales</option>
+                  <option value="outdoor">Outdoor Frames</option>
+                  <option value="candid">Raw Candid Moments</option>
+                  <option value="drone">Aerial Drone Visions</option>
+                  <option value="portraits">Fine-Art Portraits</option>
+                  <option value="celebrations">Life Celebrations</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" for="mediaTypeSelect"
+                  >Media Type *</label
+                >
+                <select
+                  id="mediaTypeSelect"
+                  name="type"
+                  class="form-select"
+                  required
+                >
+                  <option value="photo">Photograph (Opens in Lightbox)</option>
+                  <option value="video">
+                    Cinema Video Reel (Plays in Theater Modal)
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label"
+                  >Upload File from Computer (Photos or MP4 up to 100MB)</label
+                >
+                <input
+                  type="file"
+                  id="mediaFileInput"
+                  class="form-input"
+                  accept="image/*,video/mp4,video/mov,video/quicktime"
+                />
+                <div
+                  id="uploadStatus"
+                  style="font-size: 0.78rem; margin-top: 0.4rem; display: none"
+                ></div>
+              </div>
+
+              <div class="form-group-full">
+                <label class="form-label" for="mediaSrcInput"
+                  >Media URL / Web Source *</label
+                >
+                <input
+                  type="text"
+                  id="mediaSrcInput"
+                  name="src"
+                  class="form-input"
+                  placeholder="Auto-filled on file upload, or paste direct image/video/YouTube/Drive URL"
+                  required
+                />
+              </div>
+
+              <div class="form-group-full">
+                <label class="form-label" for="mediaCaption"
+                  >Caption / Story Behind the Shot</label
+                >
+                <input
+                  type="text"
+                  id="mediaCaption"
+                  name="caption"
+                  class="form-input"
+                  placeholder="e.g. Captured during the golden hour mist in the royal courtyard..."
+                />
+              </div>
+
+              <div
+                class="form-group-full"
+                style="display: flex; align-items: center; gap: 0.8rem"
+              >
+                <input
+                  type="checkbox"
+                  id="mediaFeatured"
+                  name="featured"
+                  style="width: 18px; height: 18px; accent-color: #6a2a2a"
+                />
+                <label
+                  for="mediaFeatured"
+                  style="font-size: 0.85rem; color: #3a2a28; cursor: pointer"
+                  >Feature prominently in the Signature Archive showcase</label
+                >
+              </div>
+
+              <div class="form-group-full">
+                <button
+                  type="submit"
+                  class="btn-pluto-solid"
+                  style="padding: 0.9rem 2rem"
+                >
+                  Add Media to Portfolio
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Portfolio Gallery Viewer in Admin -->
+          <div class="admin-card">
+            <h2 class="admin-card-title">Current Portfolio Items</h2>
+            <p class="admin-card-sub">
+              Browse, review, and delete any photo or video currently visible on
+              your live website.
+            </p>
+            <div class="admin-media-grid" id="adminMediaGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Studio Settings -->
+        <section id="tabSettings" class="admin-tab-pane">
+          <div class="admin-card" style="max-width: 800px">
+            <h2 class="admin-card-title">Studio Contact & Brand Settings</h2>
+            <p class="admin-card-sub">
+              Updates made here will update the phone numbers, email, WhatsApp,
+              and narrative across the entire website in real-time.
+            </p>
+
+            <form id="studioSettingsForm" class="form-grid">
+              <div>
+                <label class="form-label" for="settingPrimaryPhone"
+                  >Primary Phone Number</label
+                >
+                <input
+                  type="text"
+                  id="settingPrimaryPhone"
+                  class="form-input"
+                  value="+91 8217429954"
+                  required
+                />
+              </div>
+
+              <div>
+                <label class="form-label" for="settingAltPhone"
+                  >Alternate Phone Number</label
+                >
+                <input
+                  type="text"
+                  id="settingAltPhone"
+                  class="form-input"
+                  value="+91 9880104645"
+                />
+              </div>
+
+              <div>
+                <label class="form-label" for="settingWhatsapp"
+                  >WhatsApp Number</label
+                >
+                <input
+                  type="text"
+                  id="settingWhatsapp"
+                  class="form-input"
+                  value="+91 9880104645"
+                  required
+                />
+              </div>
+
+              <div>
+                <label class="form-label" for="settingEmail"
+                  >Official Email</label
+                >
+                <input
+                  type="email"
+                  id="settingEmail"
+                  class="form-input"
+                  value="ghsstudio1@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group-full">
+                <label class="form-label" for="settingInstagram"
+                  >Instagram Profile URL</label
+                >
+                <input
+                  type="url"
+                  id="settingInstagram"
+                  class="form-input"
+                  value="https://www.instagram.com/ghsphotography.in?evlk=aXFucTlweGF6NHEx"
+                  required
+                />
+              </div>
+
+              <div class="form-group-full">
+                <label class="form-label" for="settingTagline"
+                  >Brand Slogan / Tagline</label
+                >
+                <input
+                  type="text"
+                  id="settingTagline"
+                  class="form-input"
+                  value="Stories captured through Camera"
+                  required
+                />
+              </div>
+
+              <div class="form-group-full">
+                <label class="form-label" for="settingPhilosophy"
+                  >Photography Philosophy</label
+                >
+                <textarea
+                  id="settingPhilosophy"
+                  class="form-textarea"
+                  rows="4"
+                ></textarea>
+              </div>
+
+              <div class="form-group-full">
+                <button
+                  type="submit"
+                  class="btn-pluto-solid"
+                  style="padding: 0.9rem 2.2rem"
+                >
+                  Save Studio Changes
+                </button>
+              </div>
+            </form>
+
+            <div id="settingsFeedback" class="form-feedback"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>
