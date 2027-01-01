@@ -126,8 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "title": "Raw Candid Expressions",
       "category": "candid",
       "type": "photo",
-      "src": "assets/images/portfolio/ghs-portfolio-13.jpg",
-      "thumb": "assets/images/portfolio/ghs-portfolio-13.jpg",
+      "src": "assets/images/portfolio/raw-candid-moment.jpeg",
+      "thumb": "assets/images/portfolio/raw-candid-moment.jpeg",
       "caption": "Unscripted tears, joyful laughter, and honest emotional connection.",
       "featured": false
     },
