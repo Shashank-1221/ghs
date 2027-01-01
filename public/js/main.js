@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // DOM Elements
   const galleryGrid = document.getElementById('galleryGrid');
-  const filterButtons = document.querySelectorAll('.filter-btn');
   const mobileToggle = document.getElementById('mobileMenuToggle');
   const mobileNav = document.getElementById('mobileNav');
   const bookingForm = document.getElementById('bookingForm');
@@ -39,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
     await fetchStudioInfo();
     await fetchMedia();
     setupNavigation();
-    setupFilters();
     setupLightbox();
     setupVideoModal();
     setupBookingForm();
@@ -269,18 +267,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'celebrations': 'Life Celebrations'
     };
     return map[slug] || slug.toUpperCase();
-  }
-
-  // 6. Setup Category Filter Tabs
-  function setupFilters() {
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCategory = btn.dataset.category;
-        renderGallery();
-      });
-    });
   }
 
   // 7. Lightbox Handlers
