@@ -91,17 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "featured": true
     },
     {
-      "id": "med_02",
-      "title": "The Golden Cinema Reel",
-      "category": "cinematic",
-      "type": "video",
-      "src": "https://assets.mixkit.co/videos/preview/mixkit-indian-bride-dressed-for-her-wedding-48358-large.mp4",
-      "thumb": "assets/images/portfolio/ghs-portfolio-05.jpg",
-      "caption": "Authentic motion highlights capturing the quiet poetry of love.",
-      "duration": "02:15",
-      "featured": true
-    },
-    {
       "id": "med_03",
       "title": "Sunlit Turmeric & Haldi Joy",
       "category": "haldi",
@@ -140,26 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "src": "assets/images/portfolio/ghs-portfolio-13.jpg",
       "thumb": "assets/images/portfolio/ghs-portfolio-13.jpg",
       "caption": "Unscripted tears, joyful laughter, and honest emotional connection.",
-      "featured": false
-    },
-    {
-      "id": "med_07",
-      "title": "The Temple Bride in Gold",
-      "category": "portraits",
-      "type": "photo",
-      "src": "assets/images/portfolio/ghs-portfolio-05.jpg",
-      "thumb": "assets/images/portfolio/ghs-portfolio-05.jpg",
-      "caption": "Signature bridal portraiture celebrating temple jewelry, maang tikka, and serene poise.",
-      "featured": true
-    },
-    {
-      "id": "med_08",
-      "title": "Outdoor Vistas & Natural Light",
-      "category": "outdoor",
-      "type": "photo",
-      "src": "assets/images/portfolio/ghs-portfolio-17.jpg",
-      "thumb": "assets/images/portfolio/ghs-portfolio-17.jpg",
-      "caption": "Natural warmth and dramatic couple silhouettes amidst scenic landscapes.",
       "featured": false
     },
     {
